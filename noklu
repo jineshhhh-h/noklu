@@ -1,0 +1,181 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import { CrewKey, Rich, Section } from "@/components/bits";
+import { Auto } from "@/components/Vehicle";
+import { driverRules, groundRules, permissions, type PermKind } from "@/content/overview";
+import { cn } from "@/lib/utils";
+
+const TITLE = "The Pink Auto Road File | NOKLU Tour Operations Work Sample";
+const DESC =
+  "Jinesh Surana's work sample for NOKLU: the Jammu to Delhi route, the Delhi crew sheets and the preliminary road file for the pink auto.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+const PARTS = [
+  {
+    to: "/plan",
+    num: "01",
+    kicker: "Induce",
+    title: "Jammu to Delhi",
+    text: "Jammu, snow at Patnitop, Amritsar, Chandigarh, Delhi. Timed legs, the snow video, stop decisions and 10 ranked outreach actions.",
+    tone: "bg-snow",
+  },
+  {
+    to: "/crew",
+    num: "02",
+    kicker: "Deduce",
+    title: "Delhi crew sheets",
+    text: "Thu 7 to Sat 9 Jan hour by hour, the one message Dyumna gets each day, every clash with its fix, and the Sunday 06:00 departure.",
+    tone: "bg-plate",
+  },
+  {
+    to: "/roadfile",
+    num: "03",
+    kicker: "Reason",
+    title: "Preliminary road file",
+    text: "Decision: conditional hold. Five fixes before launch, the glovebox checklist, the roadside script and the four road questions.",
+    tone: "bg-lime",
+  },
+] as const;
+
+const KIND_TONE: Record<PermKind, string> = {
+  "Mandatory before launch": "bg-primary",
+  "High legal risk": "bg-hold",
+  "Stop specific": "bg-snow",
+};
+
+function Index() {
+  return (
+    <>
+      <section className="grid items-end gap-8 pt-10 pb-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:pt-20 md:pb-14">
+        <div>
+          <p className="label-mono text-muted-foreground">NOKLU tour operations / work sample / Jinesh Surana</p>
+          <h1 className="display mt-4 text-[3.4rem] md:text-[7.5rem]">
+            The pink auto <span className="sticker mt-3 inline-block -rotate-2 rounded-lg bg-primary px-3 pb-2">road file</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg md:text-xl">
+            One route from Jammu to Delhi, three days of Delhi crew sheets and a preliminary road file. Everything
+            is one click away, and every gap is marked instead of guessed.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link to="/plan" className="sticker rounded-full bg-primary px-5 py-2.5 font-bold">
+              Start with the route
+            </Link>
+            <Link to="/open" className="ink rounded-full bg-paper px-5 py-2.5 font-bold hover:bg-plate">
+              See every open item
+            </Link>
+          </div>
+        </div>
+        <div className="relative">
+          <div className="sticker absolute top-0 right-0 z-10 max-w-[15rem] rotate-3 rounded-md bg-plate px-3 py-2 text-sm leading-snug font-semibold">
+            Written 22 Dec 2026. Nobody was contacted and nothing was booked. All outreach is simulated.
+          </div>
+          <Auto className="putter mt-24 w-full md:mt-28" />
+          <div className="h-3 rounded-full bg-foreground" />
+          <div className="mt-2 flex justify-between font-mono text-xs font-semibold">
+            <span>JAMMU</span>
+            <span>PATNITOP</span>
+            <span>AMRITSAR</span>
+            <span>CHANDIGARH</span>
+            <span>DELHI</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="The three parts" className="grid gap-5 md:grid-cols-3">
+        {PARTS.map((p) => (
+          <Link
+            key={p.to}
+            to={p.to}
+            className={cn(
+              "sticker group flex flex-col rounded-lg p-5 transition-transform hover:-translate-y-1 md:p-6",
+              p.tone,
+            )}
+          >
+            <div className="flex items-baseline justify-between">
+              <span className="display text-6xl">{p.num}</span>
+              <span className="label-mono">Part / {p.kicker}</span>
+            </div>
+            <h2 className="display mt-4 text-3xl">{p.title}</h2>
+            <p className="mt-3 flex-1">{p.text}</p>
+            <span className="mt-5 font-bold underline decoration-2 underline-offset-4">
+              Open part {p.num} <span aria-hidden="true">→</span>
+            </span>
+          </Link>
+        ))}
+      </section>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <Link to="/drafts" className="ink flex items-center justify-between gap-4 rounded-lg bg-paper p-5 hover:bg-jelly-soft">
+          <span className="min-w-0">
+            <span className="display block text-2xl">Solutions and ready to send drafts</span>
+            <span className="text-muted-foreground">Owner letter, insurer email, RTO workaround, roadside protocol.</span>
+          </span>
+          <span className="display shrink-0 text-3xl" aria-hidden="true">→</span>
+        </Link>
+        <Link to="/open" className="ink flex items-center justify-between gap-4 rounded-lg bg-paper p-5 hover:bg-jelly-soft">
+          <span className="min-w-0">
+            <span className="display block text-2xl">Open items</span>
+            <span className="text-muted-foreground">Everything missing, unchecked or clashing, gathered on one page.</span>
+          </span>
+          <span className="display shrink-0 text-3xl" aria-hidden="true">→</span>
+        </Link>
+      </div>
+
+      <Section id="rules" kicker="Read this first" title="Ground rules and legend">
+        <div className="grid gap-5 md:grid-cols-2">
+          {groundRules.map((r) => (
+            <div key={r.title} className="ink rounded-lg bg-paper p-5">
+              <h3 className="label-mono mb-2 text-muted-foreground">{r.title}</h3>
+              <p>
+                <Rich text={r.text} />
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="label-mono mt-8 mb-3 text-muted-foreground">My driver safety rules</h3>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {driverRules.map((d) => (
+            <div key={d.big} className="ink rounded-lg bg-foreground p-4 text-background">
+              <p className="display text-3xl text-primary md:text-4xl">{d.big}</p>
+              <p className="mt-2 text-sm">{d.small}</p>
+            </div>
+          ))}
+        </div>
+
+        <h3 className="label-mono mt-8 mb-3 text-muted-foreground">Crew shorthand</h3>
+        <CrewKey />
+      </Section>
+
+      <Section id="permissions" kicker="Before wheels roll" title="Master permissions checklist">
+        <ol className="grid gap-4 md:grid-cols-2">
+          {permissions.map((p, i) => (
+            <li key={p.title} className="ink grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-lg bg-paper p-4 md:p-5">
+              <span className="display text-4xl text-primary">{i + 1}</span>
+              <div className="min-w-0">
+                <span className={cn("label-mono inline-block rounded-sm border border-foreground px-1.5 py-px", KIND_TONE[p.kind])}>
+                  {p.kind}
+                </span>
+                <h3 className="mt-2 text-lg font-bold">{p.title}</h3>
+                <p className="mt-1 text-[0.95rem]">{p.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    </>
+  );
+}
